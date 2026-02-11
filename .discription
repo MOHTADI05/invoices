@@ -1,0 +1,519 @@
+# Tunisian Electronic Invoicing Solution
+
+## Full Product Story, Target Users & Detailed User Stories
+
+---
+
+# 1. Product Vision
+
+Build a compliant Tunisian electronic invoicing (e-invoice) platform that enables businesses to legally issue invoices in TEIF XML format, digitally sign them with qualified certificates, submit them to TTN (El Fatoora), and manage their invoicing lifecycle with full auditability.
+
+The platform may operate as:
+
+* A standalone SaaS invoicing solution
+* An API-based compliance engine for ERP/CRM systems
+* A hybrid solution (UI + API)
+
+---
+
+# 2. Target Users
+
+## Primary Users
+
+### 1) Small & Medium Businesses (SMEs)
+
+* Retail shops
+* Service companies
+* Freelancers
+* Consultants
+* Wholesalers
+
+Needs:
+
+* Simple invoice creation
+* Legal compliance
+* Automatic submission to TTN
+* PDF invoices for customers
+
+### 2) Large Enterprises
+
+* Multi-branch companies
+* ERP users (SAP, Odoo, Oracle, custom ERP)
+
+Needs:
+
+* API integration
+* Bulk invoice processing
+* Automation
+* Multi-user role management
+* Reporting and audit trails
+
+### 3) Accounting Firms
+
+* Manage invoicing for multiple client companies
+
+Needs:
+
+* Multi-company management
+* Certificate handling per company
+* Compliance monitoring
+* Error tracking
+
+### 4) ERP Integrators / Developers
+
+Needs:
+
+* Clean API
+* SDK or documentation
+* Webhooks for status updates
+* Sandbox environment
+
+---
+
+# 3. Core Problem Statement
+
+Businesses in Tunisia must:
+
+1. Generate invoices in TEIF XML format
+2. Digitally sign them with a qualified certificate
+3. Submit them to TTN (El Fatoora)
+4. Receive validation and reference ID
+5. Store them securely for legal audit
+
+Failure to comply may result in penalties.
+
+The product simplifies this complex legal workflow.
+
+---
+
+# 4. Product Modules
+
+1. Authentication & User Management
+2. Company & Certificate Management
+3. Customer & Product Management
+4. Invoice Creation Module
+5. TEIF XML Generator
+6. Digital Signature Module
+7. TTN Submission Engine
+8. Status Tracking & Error Handling
+9. PDF & QR Code Generator
+10. Reporting & Audit Logs
+11. API Layer for ERP Integration
+
+---
+
+# 5. Full User Stories (Detailed)
+
+---
+
+## EPIC 1: User & Company Management
+
+### User Story 1.1 – User Registration
+
+As a business owner,
+I want to create an account,
+So that I can start managing my company invoices.
+
+Acceptance Criteria:
+
+* User can register with email & password
+* Email verification required
+* Secure password rules enforced
+
+### User Story 1.2 – Company Setup
+
+As a business owner,
+I want to register my company details (tax ID, address, VAT number),
+So that invoices are legally valid.
+
+Acceptance Criteria:
+
+* Mandatory fields validated
+* Tax ID format validated
+* Company profile editable
+
+### User Story 1.3 – Certificate Upload
+
+As a business owner,
+I want to upload my qualified digital certificate,
+So that the system can sign invoices legally.
+
+Acceptance Criteria:
+
+* Certificate validity checked
+* Expiry date monitored
+* Secure encrypted storage
+
+---
+
+## EPIC 2: Customer & Product Management
+
+### User Story 2.1 – Create Customer
+
+As an accountant,
+I want to add a customer with tax ID,
+So that invoices include mandatory legal data.
+
+Acceptance Criteria:
+
+* Tax ID validation
+* Duplicate prevention
+* Editable records
+
+### User Story 2.2 – Create Product
+
+As a business user,
+I want to create products/services with tax rate,
+So that invoice totals calculate automatically.
+
+Acceptance Criteria:
+
+* VAT rate configurable
+* Automatic total calculation
+
+---
+
+## EPIC 3: Invoice Lifecycle
+
+### User Story 3.1 – Create Draft Invoice
+
+As a user,
+I want to create a draft invoice,
+So that I can review it before legal submission.
+
+Acceptance Criteria:
+
+* Draft status saved
+* Line items editable
+* Automatic tax calculation
+
+### User Story 3.2 – Generate TEIF XML
+
+As the system,
+When invoice is confirmed,
+I must generate TEIF XML format,
+So that it complies with Tunisian standards.
+
+Acceptance Criteria:
+
+* XML validated against schema
+* Required tags present
+* Stored in database
+
+### User Story 3.3 – Sign Invoice
+
+As the system,
+I must digitally sign the TEIF XML using the company certificate,
+So that the invoice becomes legally authentic.
+
+Acceptance Criteria:
+
+* Signature applied
+* Signature validation check
+* Error if certificate invalid
+
+### User Story 3.4 – Submit to TTN
+
+As the system,
+I must submit the signed invoice to TTN (El Fatoora),
+So that the government validates and registers it.
+
+Acceptance Criteria:
+
+* API call successful
+* Response stored
+* Unique reference ID saved
+
+### User Story 3.5 – Handle Rejection
+
+As a user,
+I want to see rejection reasons,
+So that I can fix and resubmit the invoice.
+
+Acceptance Criteria:
+
+* Clear error message displayed
+* Invoice remains editable
+
+### User Story 3.6 – Invoice Validation
+
+As a business owner,
+I want to see when an invoice is validated,
+So that I know it is legally registered.
+
+Acceptance Criteria:
+
+* Status updated to VALIDATED
+* Government reference number stored
+
+---
+
+## EPIC 4: PDF & Customer Delivery
+
+### User Story 4.1 – Generate PDF
+
+As a user,
+I want a readable PDF with QR code,
+So that I can send it to my customer.
+
+Acceptance Criteria:
+
+* QR code includes TTN reference
+* PDF matches XML data
+
+### User Story 4.2 – Email Invoice
+
+As a user,
+I want to send invoice by email,
+So that my customer receives it instantly.
+
+Acceptance Criteria:
+
+* Email template configurable
+* Delivery confirmation logged
+
+---
+
+## EPIC 5: ERP/API Integration
+
+### User Story 5.1 – API Invoice Creation
+
+As an ERP system,
+I want to send invoice data via API,
+So that compliance is handled automatically.
+
+Acceptance Criteria:
+
+* REST endpoint available
+* JSON validated
+* Response returns status
+
+### User Story 5.2 – Webhook Notification
+
+As an ERP,
+I want to receive status updates via webhook,
+So that my system stays synchronized.
+
+Acceptance Criteria:
+
+* Secure webhook endpoint
+* Retry mechanism
+
+---
+
+## EPIC 6: Compliance & Audit
+
+### User Story 6.1 – Audit Logs
+
+As a compliance officer,
+I want full logs of all actions,
+So that audits can be performed.
+
+Acceptance Criteria:
+
+* All events timestamped
+* Immutable logs
+
+### User Story 6.2 – Data Archiving
+
+As a business owner,
+I want invoices stored securely for legal retention period,
+So that I comply with tax law.
+
+Acceptance Criteria:
+
+* Long-term storage
+* Backup system
+
+---
+
+# 6. Complete Product Flow
+
+1. User registers
+2. Company configured
+3. Certificate uploaded
+4. Customer & products created
+5. Invoice drafted
+6. TEIF XML generated
+7. XML signed
+8. Submitted to TTN
+9. Validation received
+10. PDF generated
+11. Invoice archived
+
+---
+
+# 7. Strategic Positioning
+
+The product can be positioned as:
+
+* "Tunisia E-Invoicing Compliance Engine"
+* "API-first Electronic Invoicing Gateway"
+* "Full SaaS Invoicing Platform"
+
+Monetization models:
+
+* Per invoice pricing
+* Monthly subscription
+* Enterprise licensing
+* API usage billing
+
+---
+ 
+End of Full Product User Story Document
+
+Great — let’s map out **a clear use-case data model and sequence diagram** for a *Tunisia-compliant electronic invoicing solution* like Fatoora, based on the **real legal and technical steps** required for e-invoicing (TEIF format, digital signature, submission to El Fatoora via TTN).([fatoora.tn][1])
+
+---
+
+## 🧩 Data Model (Entities & Relationships)
+
+Below is a simplified **entity relationship diagram** (ERD) showing the core data your system should manage:
+
+```
++----------------+
+| Customer       |
++----------------+
+| customer_id PK |
+| name           |
+| tax_id         |
+| address        |
+| contact_info   |
++----------------+
+
++----------------+       +----------------------+
+| Product/Item   |       | Invoice              |
++----------------+       +----------------------+
+| product_id PK  |       | invoice_id PK        |
+| name           |       | customer_id  FK      |
+| description    |       | invoice_number       |
+| unit_price     |       | issue_date           |
+| tax_rate       |       | total_amount         |
++----------------+       | status               |
+                         +----------------------+
+                               |1
+                               |N
+                         +----------------------+
+                         | InvoiceLineItem      |
+                         +----------------------+
+                         | line_item_id PK      |
+                         | invoice_id FK        |
+                         | product_id FK        |
+                         | quantity             |
+                         | line_total           |
+                         +----------------------+
+
++----------------------+
+| TEIF_XML             |
++----------------------+
+| xml_id PK            |
+| invoice_id FK        |
+| xml_content          |
+| signed_xml_content   |
++----------------------+
+
++----------------------+
+| DigitalCertificate   |
++----------------------+
+| cert_id PK           |
+| company_id           |
+| private_key          |
+| public_cert          |
+| valid_from           |
+| valid_to             |
++----------------------+
+```
+
+**Key points:**
+
+* **Invoice** is central — linked to **Customers** and **InvoiceLineItems**.
+* **TEIF_XML** stores the generated raw and signed XML.
+* **DigitalCertificate** stores your company’s signing key/cert required for legal e-invoice signatures.([fatoora.tn][1])
+
+---
+
+## 🔁 Sequence Diagram (Invoice Creation to Legal Validation)
+
+Here’s the **main event flow** (sequence diagram) showing how an invoice is created and legally validated via the government platform:
+
+```
+User           Your App        XML Engine       Signature Service         TTN/El Fatoora
+ |                 |                |                     |                       |
+ | Create Invoice  |                |                     |                       |
+ |---------------> |                |                     |                       |
+ |                 | Validate data   |                     |                       |
+ |                 |---------------->| Format TEIF XML     |                       |
+ |                 |                |-------------------->|                       |
+ |                 |                |                     | Sign XML w/ cert       |
+ |                 |                |                     |---------------------->|
+ |                 |                |                     |  Return signed XML     |
+ |                 | Store signed XML|                     |                       |
+ |                 |<----------------|                     |                       |
+ |                 |                     |                  |                       |
+ |                 | Submit to TTN      |                  |                       |
+ |                 |------------------------------------->| Validate & register   |
+ |                 |                     |                  |<----------------------|
+ |                 |                     |                  | Return unique ref/id   |
+ |                 |                     |                  |  & official signature |
+ |                 | Store TTN status    |                  |                       |
+ |                 |                     |                  |                       |
+ | Provide PDF/QR to user                 |                  |                       |
+ |<---------------------------------------|                  |                       |
+```
+
+**What happens in each step:**
+
+1. **Invoice creation (UI)**
+   User enters invoice details (customer, items, taxes).
+2. **Validation & TEIF generation**
+   Your backend validates fields and maps them to the **TEIF XML schema** (the legal format required in Tunisia).
+3. **Digital signature**
+   The XML is signed using your qualified certificate (TunTrust/ANCE), providing authenticity and legal validity.([fatoora.tn][1])
+4. **Submission to TTN/El Fatoora**
+   The signed TEIF XML is sent to the government platform (TTN) via the API/WebService/SFTP. TTN performs **clearance/validation**, assigns a **unique reference**, and returns official validation.([Voxel][2])
+5. **Final representation**
+   You can now generate a **PDF with QR code** for the customer — accepted as readable evidence but not legally primary (only the XML registered with TTN is legally valid).
+
+---
+
+## 📌 Notes on Implementation
+
+### 📁 Invoice Lifecycle States
+
+Your system should track states such as:
+
+* **Draft**
+* **Generated TEIF XML**
+* **Signed**
+* **Submitted**
+* **Validated/Registered** (with TTN official ID)
+* **Rejected/Error** (with reasons)
+
+### 🔐 Certificate Handling
+
+You’ll need to safely store & use the **qualified digital certificate** you obtain (private keys must be securely stored and used for signing).([fatoora.tn][1])
+
+### 📬 Government Integration
+
+Depending on the government’s tech interface, you may use:
+
+* API (web services)
+* Secure FTP (SFTP)
+  Check TTN’s official documentation for specifics.
+
+---
+
+## 📦 Recap
+
+**To build a Tunisian e-invoicing solution like Fatoora you need:**
+
+1. A **data model** capturing invoices, customers, products, and TEIF XML.
+2. A **sequence flow** from invoice creation → TEIF XML → digital signature → submission → validation.
+3. Connectivity to **Tunisie TradeNet (TTN) / El Fatoora** and compliance with TEIF & signing requirements.([fatoora.tn][1])
+
+---
+
+If you want, I can turn this into **UML diagrams (editable)** or provide a **REST API specification** for the critical parts (invoice creation, TEIF generation, signing, submission). Just let me know which format you prefer!
+
+[1]: https://www.fatoora.tn/en/electronic-invoice?utm_source=chatgpt.com "Fatoora - Tunisia Electronic Invoicing | TEIF Software"
+[2]: https://www.voxelgroup.net/compliance/guides/tunisia/?utm_source=chatgpt.com "Electronic invoicing guide in Tunisia"

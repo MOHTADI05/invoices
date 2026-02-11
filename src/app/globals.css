@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #05060d;
+  --background-card: rgb(5, 6, 45);
+  --foreground: #e2e8f0;
+  --foreground-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-light: #34d399;
+  --accent-dark: #059669;
+  --card-gradient-start: #059669;
+  --card-gradient-mid: #047857;
+  --card-gradient-end: #2dd4bf;
+  --card-shadow: rgba(16, 185, 129, 0.2);
+  --glass-bg: rgba(5, 6, 45, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(5, 122, 85, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(45, 212, 191, 0.04) 0%, transparent 50%);
+}
+
+.font-elegant {
+  font-family: var(--font-elegant), serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Liquid Glass effect: blur, refraction feel, adaptive reflection */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 8px 32px -8px rgba(0, 0, 0, 0.4);
+}
+
+/* Top-edge reflection strip (adaptive light) */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+}
+
+/* Nav bar: liquid glass – transparent, frosted blur */
+.liquid-glass-nav {
+  position: relative;
+  isolation: isolate;
+  background: rgba(5, 6, 45, 0.35);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.15),
+    0 8px 32px -8px rgba(0, 0, 0, 0.2);
+}
+.liquid-glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 40%,
+    transparent 100%
+  );
+}
+
+/* Blur/glow on nav link text on hover (characters get soft glow) */
+.nav-link-glass {
+  transition: text-shadow 0.25s ease, filter 0.25s ease;
+}
+.nav-link-glass:hover {
+  text-shadow:
+    0 0 14px rgba(16, 185, 129, 0.55),
+    0 0 28px rgba(16, 185, 129, 0.3);
+  filter: blur(0.4px);
+}
+.nav-link-glass:focus-visible {
+  outline: none;
+  text-shadow:
+    0 0 14px rgba(16, 185, 129, 0.55),
+    0 0 28px rgba(16, 185, 129, 0.3);
+}
+
+/* Lux card: gradient border + liquid glass inner */
+.card {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 20px;
+  padding: 5px;
+  box-shadow: var(--card-shadow) 0 15px 30px -5px;
+  background-image: linear-gradient(144deg, var(--card-gradient-start), var(--card-gradient-mid) 50%, var(--card-gradient-end));
+}
+
+.card__content {
+  border-radius: 17px;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Reflection on card inner (liquid glass highlight) */
+.card__content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
